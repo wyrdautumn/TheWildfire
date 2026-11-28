@@ -157,7 +157,7 @@
   "THEWILDFIRE-WILDFIRE_UNLEASHED.title": "Wildfire Unleashed",
   "THEWILDFIRE-RISING_PHOENIX.description": "Deal {Damage:diff()} damage.\nWhen you play a Power, [gold]Rekindle[/gold] this card.",
   "THEWILDFIRE-RISING_PHOENIX.title": "Rising Phoenix",
-  "THEWILDFIRE-SOLAR_DETONATION.description": "Deal {Damage:diff()} damage to ALL enemies.\nApply {WeakPower:diff()} [gold]Weak[/gold] to ALL enemies.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold] to ALL enemies.\n[gold]Overheat[/gold] {Afterburn:diff()}.",
+  "THEWILDFIRE-SOLAR_DETONATION.description": "Deal {Damage:diff()} damage to ALL enemies {HitCount:diff()} times.\nApply {WeakPower:diff()} [gold]Weak[/gold] to ALL enemies.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold] to ALL enemies.\n[gold]Overheat[/gold] {Afterburn:diff()}.",
   "THEWILDFIRE-SOLAR_DETONATION.title": "Solar Detonation",
   "THEWILDFIRE-SUNDERED_CHAIN.description": "Gain [gold]Block[/gold] equal to your [gold]Overheat[/gold] damage.{InCombat:\n(Gain {CalculatedBlock:diff()} [gold]Block[/gold].)|}\n[gold]Exhaust[/gold] ALL your Status cards.",
   "THEWILDFIRE-SUNDERED_CHAIN.title": "Sundered Chain",

@@ -14,7 +14,7 @@ public class AshGown() : TheWildfireRelic
     public override RelicRarity Rarity =>
         RelicRarity.Uncommon;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RagingFirePower>(5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RagingFirePower>(4)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<RagingFirePower>()];
 

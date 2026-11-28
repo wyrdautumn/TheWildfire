@@ -79,5 +79,20 @@
   "THEWILDFIRE-THERMAL_NIMBUS_POWER.title": "熱の積乱雲",
   "THEWILDFIRE-UNFORGIVING_FLAME_POWER.description": "ターン終了時、ダメージを受けずに[gold]焦熱[/gold]を発動する。",
   "THEWILDFIRE-UNFORGIVING_FLAME_POWER.smartDescription": "ターン終了時、ダメージを受けずに[gold]焦熱[/gold]を {Amount:plural:|[blue]{}[/blue]回}発動する。",
-  "THEWILDFIRE-UNFORGIVING_FLAME_POWER.title": "容赦なき炎"
+  "THEWILDFIRE-UNFORGIVING_FLAME_POWER.title": "容赦なき炎",
+  "THEWILDFIRE-GREATER_FORTITUDE_POWER.description": "自分の[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]によって受けるダメージを減少させる。",
+  "THEWILDFIRE-GREATER_FORTITUDE_POWER.smartDescription": "自分の[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]によって受けるダメージを[blue]{Amount}[/blue]減少させる。",
+  "THEWILDFIRE-GREATER_FORTITUDE_POWER.title": "強靭な肉体",
+  "THEWILDFIRE-LINGERING_FLAMES_DEBUFF.description": "次のターン終了時にダメージを受け、付与者は[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]を得る。",
+  "THEWILDFIRE-LINGERING_FLAMES_DEBUFF.smartDescription": "次のターン終了時、[blue]{Amount}[/blue]ダメージを受け、付与者は[blue]{Amount}[/blue] [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]を得る。",
+  "THEWILDFIRE-LINGERING_FLAMES_DEBUFF.title": "残り火",
+  "THEWILDFIRE-LINGERING_FLAMES_POWER.description": "アタックでブロックされなかったダメージを与えたとき、敵は次のターン終了時にダメージを受け、自分は同量の[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]を得る。",
+  "THEWILDFIRE-LINGERING_FLAMES_POWER.smartDescription": "アタックでブロックされなかったダメージを与えたとき、敵は次のターン終了時に[blue]{Amount}[/blue]ダメージを受け、自分は[blue]{Amount}[/blue] [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]を得る。",
+  "THEWILDFIRE-LINGERING_FLAMES_POWER.title": "残り火",
+  "THEWILDFIRE-BLAZING_TALON_POWER.description": "ターン開始時、[gold]タロンサージ[/gold]を[gold]手札[/gold]に加える。",
+  "THEWILDFIRE-BLAZING_TALON_POWER.smartDescription": "ターン開始時、{Amount:plural:[gold]タロンサージ[/gold]|[gold]タロンサージ[/gold][blue]{}[/blue]枚}を[gold]手札[/gold]に加える。",
+  "THEWILDFIRE-BLAZING_TALON_POWER.title": "燃え盛る鉤爪",
+  "THEWILDFIRE-BLAZING_TALON_UPGRADE_POWER.description": "ターン開始時、[gold]タロンサージ+[/gold]を[gold]手札[/gold]に加える。",
+  "THEWILDFIRE-BLAZING_TALON_UPGRADE_POWER.smartDescription": "ターン開始時、{Amount:plural:[gold]タロンサージ+[/gold]|[gold]タロンサージ+[/gold][blue]{}[/blue]枚}を[gold]手札[/gold]に加える。",
+  "THEWILDFIRE-BLAZING_TALON_UPGRADE_POWER.title": "燃え盛る鉤爪+"
 }

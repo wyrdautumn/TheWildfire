@@ -22,7 +22,7 @@ public class SolarDetonation() : TheWildfireCard(3,
     CardType.Attack, CardRarity.Rare,
     TargetType.AllEnemies)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(30, ValueProp.Move), new PowerVar<WeakPower>(3), new PowerVar<VulnerablePower>(3), new AfterburnVar(5)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new HitCountVar(3), new PowerVar<WeakPower>(3), new PowerVar<VulnerablePower>(3), new AfterburnVar(5)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [GenerateAfterburnTooltip(),HoverTipFactory.FromPower<WeakPower>(),HoverTipFactory.FromPower<VulnerablePower>()];
     
@@ -39,7 +39,7 @@ public class SolarDetonation() : TheWildfireCard(3,
         {
             return;
         }
-        await CommonActions.CardAttack(this, play).BeforeDamage(() =>
+        await CommonActions.CardAttack(this, play, DynamicVars.HitCount.IntValue).BeforeDamage(() =>
         {
             foreach (Creature target in CombatState.HittableEnemies)
             {
@@ -66,6 +66,6 @@ public class SolarDetonation() : TheWildfireCard(3,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(10);
+        DynamicVars.Damage.UpgradeValueBy(4);
     }
 }

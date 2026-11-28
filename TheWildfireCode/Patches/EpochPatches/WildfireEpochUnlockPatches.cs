@@ -52,7 +52,7 @@ public class WildfireEpochUnlockPatches
     [HarmonyPostfix]
     public static void WildfireEliteEpochPostfix(ProgressSaveManager __instance, Player localPlayer)
     {
-        if (!(localPlayer.Character is Character.TheWildfire) || localPlayer.UnlockState.IsEpochRevealed<Wildfire5Epoch>())
+        if (!(localPlayer.Character is Character.TheWildfire))
             return;
 
         try
@@ -73,8 +73,6 @@ public class WildfireEpochUnlockPatches
                         break;
                     }
                 }
-                if (eliteWins >= 15)
-                    break;
             }
 
             if (eliteWins >= 15)
@@ -92,7 +90,7 @@ public class WildfireEpochUnlockPatches
     [HarmonyPostfix]
     public static void WildfireBossEpochPostfix(ProgressSaveManager __instance, Player localPlayer)
     {
-        if (!(localPlayer.Character is Character.TheWildfire) || localPlayer.UnlockState.IsEpochRevealed<Wildfire1Epoch>())
+        if (!(localPlayer.Character is Character.TheWildfire))
             return;
 
         try
@@ -116,8 +114,6 @@ public class WildfireEpochUnlockPatches
                         break;
                     }
                 }
-                if (bossWins >= 15)
-                    break;
             }
 
             if (bossWins >= 15)
