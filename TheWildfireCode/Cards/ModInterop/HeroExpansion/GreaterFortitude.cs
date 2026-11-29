@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using TheWildfire.TheWildfireCode.Cards;
+using TheWildfire.TheWildfireCode.Firepower;
 using TheWildfire.TheWildfireCode.Powers;
 
 namespace TheWildfire.TheWildfireCode.Cards.ModInterop.HeroExpansion;
@@ -24,6 +25,7 @@ public class GreaterFortitude() : TheWildfireHeroExpansionCard(1,
     {
         await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
         await CommonActions.ApplySelf<GreaterFortitudePower>(choiceContext, this);
+        FirepowerController.UpdateFirepower();
     }
 
     protected override void OnUpgrade()

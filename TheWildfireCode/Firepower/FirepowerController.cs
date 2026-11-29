@@ -166,7 +166,7 @@ public class FirepowerController() : CustomSingletonModel(HookType.Combat)
             await PowerCmd.Decrement(overdrive);
         else
             Firepower.Set(player.PlayerCombatState, 0);
-        FirepowerUpdated?.Invoke();;
+        FirepowerUpdated?.Invoke();
         await FirepowerHooks.AfterExert(player.Creature.CombatState, choiceContext, val, player, fullExert);
     }
     
@@ -229,6 +229,11 @@ public class FirepowerController() : CustomSingletonModel(HookType.Combat)
             return 0;
         int val = Firepower.Get(player.PlayerCombatState) / 10;
         return val;
+    }
+
+    public static void UpdateFirepower()
+    {
+        FirepowerUpdated?.Invoke();
     }
 
     public delegate void FirepowerUpdater();
