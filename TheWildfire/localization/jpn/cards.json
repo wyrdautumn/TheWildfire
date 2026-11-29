@@ -98,7 +98,7 @@
   "THEWILDFIRE-FLINT_STRIKE.title": "フリントストライク",
   "THEWILDFIRE-FLYING_FLAME.description": "すべての敵に{Damage:diff()}ダメージを与える。\n[gold]焦熱[/gold]。",
   "THEWILDFIRE-FLYING_FLAME.title": "飛翔する炎",
-  "THEWILDFIRE-FURNACE_FORM.description": "ターン開始時、[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]{FurnaceFormPower:diff()}を得る。その後、所持している[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]10ごとに[gold]猛火[/gold]を1得る。",
+  "THEWILDFIRE-FURNACE_FORM.description": "ターン開始時、[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]{FurnaceFormPower:diff()}を得る。\nアタックによるブロックされなかったダメージは[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]を消費することで吸収され、消費した[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]と同量のダメージを敵に与える。",
   "THEWILDFIRE-FURNACE_FORM.title": "炉の形態",
   "THEWILDFIRE-GO_ALL_OUT.description": "[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]ダメージを{InCombat: {CalculatedDamage:diff()}|}、{IfUpgraded:show:X+1|X}回与える。",
   "THEWILDFIRE-GO_ALL_OUT.title": "オールアウト",

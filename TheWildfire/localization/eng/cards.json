@@ -145,7 +145,7 @@
   "THEWILDFIRE-ASH_STRIDER.description": "[gold]Exhaust[/gold] any number of cards.\nALL enemies lose {Damage:diff()} HP.\nApply 1 [gold]Weak[/gold] to ALL enemies.\nRepeat for each card [gold]Exhausted[/gold].",
   "THEWILDFIRE-ASH_STRIDER.title": "Ash Strider",
   "THEWILDFIRE-ASH_STRIDER.selectionScreenPrompt": "Choose any number of cards to [gold]Exhaust[/gold].",
-  "THEWILDFIRE-FURNACE_FORM.description": "At the start of your turn, gain {FurnaceFormPower:diff()} [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img], then gain 1 [gold]Raging Fire[/gold] for every 10 [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img] you have.",
+  "THEWILDFIRE-FURNACE_FORM.description": "At the start of your turn, gain {FurnaceFormPower:diff()} [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img].\nSpend [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img] to absorb unblocked Attack damage and deal damage equal to the [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img] spent back.",
   "THEWILDFIRE-FURNACE_FORM.title": "Furnace Form",
   "THEWILDFIRE-CROWS_MOMENTUM.description": "At the start of your turn, add {IfUpgraded:show:[gold]Solar Power+[/gold]|[gold]Solar Power[/gold]} into your [gold]Hand[/gold].\nCan only be played if you have {Exert:diff()} or more [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img].",
   "THEWILDFIRE-CROWS_MOMENTUM.title": "Crow's Momentum",
