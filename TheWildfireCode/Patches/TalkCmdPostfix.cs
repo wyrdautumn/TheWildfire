@@ -13,5 +13,7 @@ public class TalkCmdPostfix
     {
         if (duration == WildfireKeywords.WildfireVeryLong)
             __result = 5.0;
+        if (duration == WildfireKeywords.WildfireLessLong)
+            __result = 4.0;
     }
 }

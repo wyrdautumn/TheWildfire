@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -15,7 +16,8 @@ using TheWildfire.TheWildfireCode.Powers;
 
 namespace TheWildfire.TheWildfireCode.Cards.ModInterop.HeroExpansion;
 
-public class TheBurningBlade : TheWildfireCard
+[Pool(typeof(EventCardPool))]
+public class TheBurningBlade : TheWildfireHeroExpansionCard
 {
     public TheBurningBlade() : base(1,
         CardType.Attack, CardRarity.Event,

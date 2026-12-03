@@ -54,5 +54,26 @@
   "WILDFIRE_SUBJECT_BOSS_ATTACK_HIGH": "Are you loyal, or just a stupid animal?",
   "WILDFIRE_SUBJECT_BOSS_ATTACK_LOW": "[jitter]GET BACK UP SO I CAN WATCH YOU BURN AGAIN.[/jitter]",
   "WILDFIRE_GLASS_BOSS_ATTACK_HIGH": "Whatever the hell you are, you burn like everything else.",
-  "WILDFIRE_GLASS_BOSS_ATTACK_LOW": "[jitter]I'M GONNA SMASH YOU TO PIECES![/jitter]"
+  "WILDFIRE_GLASS_BOSS_ATTACK_LOW": "[jitter]I'M GONNA SMASH YOU TO PIECES![/jitter]",
+
+  "WILDFIRE_AURA_BANTER.default": "Burn them up!",
+  "WILDFIRE_AURA_BANTER.THEWILDFIRE-THE_WILDFIRE": "Get 'em, weird unsettling doppelganger!",
+  "WILDFIRE_AURA_BANTER.IRONCLAD": "You're good at killing stuff, right, helmet guy?",
+  "WILDFIRE_AURA_BANTER.SILENT": "Go stab something!",
+  "WILDFIRE_AURA_BANTER.REGENT": "Stop sitting around!",
+  "WILDFIRE_AURA_BANTER.NECROBINDER": "Might be time to give that scythe a try!",
+  "WILDFIRE_AURA_BANTER.DEFECT": "Rip 'em up, robot!",
+  "WILDFIRE_AURA_BANTER.FOOL": "Hey! Funny little weirdo! Shoot something!",
+  "WILDFIRE_AURA_BANTER.THESORCERESSMOD-THE_SORCERESS_MOD": "You got two decades to make up for, so get started!",
+  "WILDFIRE_AURA_BANTER.THEWITCH-WITCH": "Throw a potion at them or something!",
+  "WILDFIRE_AURA_BANTER.BIRDMOD-BIRD_MOD": "Use those claws, sister!",
+  "WILDFIRE_AURA_BANTER.THESCALED-THE_SCALED": "Bite them, not me!",
+  "WILDFIRE_AURA_BANTER.THEIUDEX-THE_IUDEX": "Do the god beams thing!",
+  "WILDFIRE_AURA_BANTER.ALCHEMIST-ALCHEMIST": "Just go poke them with your stick or whatever!",
+  "WILDFIRE_AURA_BANTER.THEVALKYRIE-THE_VALKYRIE": "Less shield, more sword!",
+  "WILDFIRE_AURA_BANTER.THEENGINEER-THE_ENGINEER": "Blow something up, you big nerd!",
+  "WILDFIRE_AURA_BANTER.AVEMUJICA-AVE_MUJICA": "I... guess your friend can hit them with her drumsticks?",
+  "WILDFIRE_AURA_BANTER.THETAILOR-THE_TAILOR": "Just kill them! I promise I won't burn the fabric this time!",
+  "WILDFIRE_AURA_BANTER.MEZOMOD-MEZO_MOD": "Yeah, yeah, elements and all, but have you considered... more fire?",
+  "WILDFIRE_AURA_BANTER.PICKLERFRIGIL-PICKLER_FRIGIL": "I made you a fire that absorbs heat instead. So stop complaining!"
 }

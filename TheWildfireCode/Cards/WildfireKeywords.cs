@@ -23,6 +23,7 @@ public class WildfireKeywords
     [CustomEnum] public static CardKeyword SkillFlow;
     [CustomEnum] public static CardKeyword PowerFlow;
     [CustomEnum] public static VfxDuration WildfireVeryLong;
+    [CustomEnum] public static VfxDuration WildfireLessLong;
     [CustomEnum] public static StaticHoverTip AncientsAwakened;
     [CustomEnum] public static StaticHoverTip HeroExpansion;
 }

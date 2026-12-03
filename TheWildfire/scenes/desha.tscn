@@ -640,11 +640,11 @@ position = Vector2(0, -137)
 
 [node name="IntentPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(0, -320)
+position = Vector2(0, -316)
 
 [node name="TalkPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(183, -287)
+position = Vector2(128, -265)
 
 [node name="OrbPos" type="Marker2D" parent="."]
 unique_name_in_owner = true
