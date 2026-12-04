@@ -26,7 +26,7 @@ public class WildfireCombatDialogSingleton() : CustomSingletonModel(HookType.Com
     
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        if (side != CombatSide.Player)
+        if (side != CombatSide.Player || TheWildfireConfig.SilenceBanter)
             return;
         EncounterModel? encounter = combatState.Encounter;
         if (encounter == null)
@@ -73,7 +73,7 @@ public class WildfireCombatDialogSingleton() : CustomSingletonModel(HookType.Com
     public override Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result, ValueProp props,
         Creature target, CardModel? cardSource)
     {
-        if (dealer == null || dealer.Player == null || dealer.Player.Character is not Character.TheWildfire || wildfireAttackBantered)
+        if (dealer == null || dealer.Player == null || dealer.Player.Character is not Character.TheWildfire || wildfireAttackBantered || TheWildfireConfig.SilenceBanter)
             return Task.CompletedTask;
         EncounterModel? encounter = dealer.CombatState?.Encounter;
         if (dealer.CombatState == null || encounter == null || encounter.RoomType != RoomType.Boss)

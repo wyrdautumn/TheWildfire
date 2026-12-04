@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Platform.Null;
 using TheWildfire.TheWildfireCode.Cards;
 using TheWildfire.TheWildfireCode.Cards.Variables;
+using TheWildfire.TheWildfireCode.Character;
 using TheWildfire.TheWildfireCode.Firepower;
 using TheWildfire.TheWildfireCode.Powers;
 
@@ -73,7 +74,7 @@ public class KineticAura() : TheWildfireCard(0,
         {
             int index = Random.Shared.Next(_responses.Count);
             LocString response = _responses[index];
-            if (Owner.Character is Character.TheWildfire)
+            if (Owner.Character is Character.TheWildfire && !TheWildfireConfig.SilenceBanter)
                 TalkCmd.Play(response, Owner.Creature, VfxColor.Purple, WildfireKeywords.WildfireLessLong);
             _responses.RemoveAt(index);
         }

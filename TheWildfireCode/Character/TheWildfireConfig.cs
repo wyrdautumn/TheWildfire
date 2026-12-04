@@ -30,4 +30,6 @@ public class TheWildfireConfig : SimpleModConfig
         foreach (string epochId in epochs.Except(SaveManager.Instance.Progress.Epochs.Where(e => e.State == EpochState.Revealed).Select( e => e.Id)))
             SaveManager.Instance.ObtainEpochOverride(epochId, EpochState.Revealed);
     }
+    
+    public static bool SilenceBanter { get; set; } = false;
 }
