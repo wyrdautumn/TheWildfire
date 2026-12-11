@@ -235,7 +235,7 @@ public class WildfireCombatDialogSingleton() : CustomSingletonModel(HookType.Com
             Player? wildfire = __instance.CombatState.Players.FirstOrDefault(p => p.Character is Character.TheWildfire);
             Player? sorceress = __instance.CombatState.Players.FirstOrDefault(p => p.Character.Id.Entry == "THESORCERESSMOD-THE_SORCERESS_MOD");
             RunState? runState = __instance.CombatState.RunState as RunState;
-            if (wildfire == null || runState == null)
+            if (wildfire == null || runState == null || TheWildfireConfig.SilenceBanter)
                 return;
             int num = WildfireCultistBanter.Get(runState);
             if (num == 0)
@@ -273,7 +273,7 @@ public class WildfireCombatDialogSingleton() : CustomSingletonModel(HookType.Com
             Player? wildfire = __instance.CombatState.Players.FirstOrDefault(p => p.Character is Character.TheWildfire);
             Player? sorceress = __instance.CombatState.Players.FirstOrDefault(p => p.Character.Id.Entry == "THESORCERESSMOD-THE_SORCERESS_MOD");
             RunState? runState = __instance.CombatState.RunState as RunState;
-            if (wildfire == null || runState == null)
+            if (wildfire == null || runState == null || TheWildfireConfig.SilenceBanter)
                 return;
             int num = WildfireCultistBanter.Get(runState);
             if (num == 0)
@@ -317,7 +317,7 @@ public class WildfireCombatDialogSingleton() : CustomSingletonModel(HookType.Com
         {
             await __result;
             Player? wildfire = __instance.CombatState.Players.FirstOrDefault(p => p.Character is Character.TheWildfire);
-            if (wildfire == null)
+            if (wildfire == null || TheWildfireConfig.SilenceBanter)
                 return;
             TalkCmd.Play(new LocString("combat_messages", "WILDFIRE.HOPPER"), wildfire.Creature, VfxColor.Purple, VfxDuration.Standard);
         }

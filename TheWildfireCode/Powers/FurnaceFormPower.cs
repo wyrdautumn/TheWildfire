@@ -38,7 +38,7 @@ public class FurnaceFormPower : TheWildfirePower
     }
 
     public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target != Owner || amount < 1 || Owner.Player == null || Owner.Player.PlayerCombatState == null || !props.IsPoweredAttack() || dealer == null)
             return amount;
