@@ -19,7 +19,7 @@ public class BleedFire() : TheWildfireCard(1,
 {
     private int _currentExhaust = 0;
     
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new ExertVar(6), new PowerVar<StrengthPower>(2), new PowerVar<ConstitutionPower>(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new ExertVar(8), new PowerVar<StrengthPower>(2), new PowerVar<ConstitutionPower>(2)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<StrengthPower>(), HoverTipFactory.FromPower<ConstitutionPower>(), HoverTipFactory.FromKeyword(CardKeyword.Exhaust), HoverTipFactory.Static(WildfireKeywords.FullExert)];
 
@@ -84,7 +84,6 @@ public class BleedFire() : TheWildfireCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Strength.UpgradeValueBy(1);
-        DynamicVars["ConstitutionPower"].UpgradeValueBy(1);
+        DynamicVars["Exert"].UpgradeValueBy(-3);
     }
 }

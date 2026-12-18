@@ -15,7 +15,7 @@ public class FurnaceForm() : TheWildfireCard(3,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceFormPower>(4)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.FromPower<RagingFirePower>()];
+        [HoverTipFactory.Static(WildfireKeywords.Firepower)];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,

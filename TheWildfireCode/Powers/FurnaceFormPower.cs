@@ -47,10 +47,10 @@ public class FurnaceFormPower : TheWildfirePower
             return amount;
         if (firepower >= amount)
         {
-            GetInternalData<Data>().DamageAbsorbed.Add(dealer, amount); 
+            GetInternalData<Data>().DamageAbsorbed[dealer] = amount; 
             return 0;
         }
-        GetInternalData<Data>().DamageAbsorbed.Add(dealer, firepower);
+        GetInternalData<Data>().DamageAbsorbed[dealer] = firepower;
         return amount - firepower;
     }
 
