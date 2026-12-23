@@ -38,7 +38,7 @@ public class DragonPunch() : TheWildfireCard(2,
         if (CombatState == null)
             return;
         float scale = 0.6f;
-        await CommonActions.CardAttack(this, play,vfx:"vfx/vfx_heavy_blunt", tmpSfx: "heavy_attack.mp3").BeforeDamage(() =>
+        await CommonActions.CardAttack(this, play,vfx:"vfx/vfx_heavy_blunt", tmpSfx: "heavy_attack.mp3").WithHitVfxSpawnedAtBase().BeforeDamage(() =>
         {
             if (play.Target != null){
                 NGroundFireVfx? child = NGroundFireVfx.Create(play.Target);

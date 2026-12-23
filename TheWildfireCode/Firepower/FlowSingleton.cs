@@ -120,11 +120,14 @@ public class FlowSingleton() : CustomSingletonModel(HookType.Combat)
         await FirepowerHooks.FlowAchieved(player.Creature.CombatState, choiceContext, player, cardType);
     }
 
-    public async Task ClearFlow(Creature creature)
+    public static async Task ClearFlow(Creature creature)
     {
         await PowerCmd.Remove<AttackFlowPower>(creature);
         await PowerCmd.Remove<SkillFlowPower>(creature);
         await PowerCmd.Remove<PowerFlowPower>(creature);
+        RelentlessFlowPower? relentless = creature.GetPower<RelentlessFlowPower>();
+        if (relentless != null)
+            relentless.UpdateDisplay();
         if (creature.Player != null && creature.Player.Character is Character.TheWildfire)
             UpdateFlowVisuals(creature);
     }

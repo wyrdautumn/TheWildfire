@@ -137,7 +137,13 @@ public class FirepowerController() : CustomSingletonModel(HookType.Combat)
         if (play == null || play.Card.TemporaryStarCost == null || play.Card.TemporaryStarCost.Cost != 0)
         {
             if (overdrive != null && play != null)
+            {
                 await PowerCmd.Decrement(overdrive);
+                if (play.IsAutoPlay)
+                {
+                    return;
+                }
+            }
             else
             {
                 int val = Firepower.Get(player.PlayerCombatState);
@@ -162,6 +168,12 @@ public class FirepowerController() : CustomSingletonModel(HookType.Combat)
             return;
         int val = Firepower.Get(player.PlayerCombatState);
         PowerModel? overdrive = player.Creature.GetPower<OverdrivePower>();
+        if (play != null && play.IsAutoPlay)
+        {
+            if (overdrive != null)
+                await PowerCmd.Decrement(overdrive);
+            return;
+        }
         if (overdrive != null)
             await PowerCmd.Decrement(overdrive);
         else

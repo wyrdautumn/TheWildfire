@@ -94,4 +94,12 @@ public abstract class TheWildfireCard(int cost, CardType type, CardRarity rarity
             yield return HoverTipFactory.Static(WildfireKeywords.HeroExpansion);
         }
     }
+    
+    protected IEnumerable<IHoverTip> AddReshuffledSpire()
+    {
+        if (!IsInCombat)
+        {
+            yield return HoverTipFactory.Static(WildfireKeywords.ReshuffledSpire);
+        }
+    }
 }

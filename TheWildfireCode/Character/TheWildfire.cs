@@ -78,6 +78,7 @@ public class TheWildfire : PlaceholderCharacterModel
     public override string CustomTrailPath => "res://TheWildfire/scenes/card_trail_wildfire.tscn";
 
     public override float DeathAnimTime => 1.83f;
+    public override float PowerUpAnimDelay => 0.3f;
 
     public override string CustomCharacterSelectTransitionPath =>
         "res://TheWildfire/images/shaders/wildfire_screen_transition.tres";

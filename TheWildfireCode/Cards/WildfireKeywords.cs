@@ -26,4 +26,5 @@ public class WildfireKeywords
     [CustomEnum] public static VfxDuration WildfireLessLong;
     [CustomEnum] public static StaticHoverTip AncientsAwakened;
     [CustomEnum] public static StaticHoverTip HeroExpansion;
+    [CustomEnum] public static StaticHoverTip ReshuffledSpire;
 }

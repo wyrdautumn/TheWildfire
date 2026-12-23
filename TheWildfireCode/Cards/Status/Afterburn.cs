@@ -95,7 +95,7 @@ public class Afterburn() : TheWildfireCard(0,
         }
     }
 
-    public static async Task CreateAfterburn(int afterburn, Player owner, ICombatState combatState)
+    public static async Task CreateAfterburn(int afterburn, Player owner, ICombatState combatState, bool toDraw = false)
     {
         if (owner.PlayerCombatState == null)
             return;
@@ -103,9 +103,14 @@ public class Afterburn() : TheWildfireCard(0,
         AfterburnCount.Set(owner.PlayerCombatState, val + afterburn);
         Afterburn card = combatState.CreateCard<Afterburn>(owner);
         card.DynamicVars.Damage.BaseValue = afterburn;
-        CardCmd.PreviewCardPileAdd(
+        if (!toDraw)
+            CardCmd.PreviewCardPileAdd(
                 await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Discard,
                     owner));
+        else
+            CardCmd.PreviewCardPileAdd(
+                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw,
+                    owner, CardPilePosition.Random));
         await Cmd.Wait(0.5f);
     }
 }

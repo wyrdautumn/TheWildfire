@@ -8,7 +8,7 @@
   "THEWILDFIRE-IGNITE.title": "Ignite",
   "THEWILDFIRE-IGNITE.description": "Gain [blue]{Ignite}[/blue] [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img].",
   "THEWILDFIRE-AFTERBURN.title": "Overheat",
-  "THEWILDFIRE-AFTERBURN.description": "Increase the damage of your [gold]Overheat[/gold] Attacks by [blue]{Afterburn}[/blue]. Shuffle an [gold]Afterburn[/gold] that deals [blue]{Afterburn}[/blue] damage into your [gold]Discard Pile[/gold].",
+  "THEWILDFIRE-AFTERBURN.description": "Increase the damage of your [gold]Overheat[/gold] Attacks by [blue]{Afterburn}[/blue]. Add an [gold]Afterburn[/gold] that deals [blue]{Afterburn}[/blue] damage into your [gold]Discard Pile[/gold].",
   "THEWILDFIRE-IGNITE_STATIC.title": "Ignite",
   "THEWILDFIRE-IGNITE_STATIC.description": "Gain [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img].",
   "THEWILDFIRE-EXERT_STATIC.title": "Exert",
@@ -32,5 +32,7 @@
   "THEWILDFIRE-ANCIENTS_AWAKENED.description": "This card is designed for use with the [gold]Ancients Awakened[/gold] mod.",
   "THEWILDFIRE-ANCIENTS_AWAKENED.title": "Ancients Awakened",
   "THEWILDFIRE-HERO_EXPANSION.description": "This card is designed for use with the [gold]Hero Expansion[/gold] mod.",
-  "THEWILDFIRE-HERO_EXPANSION.title": "Hero Expansion"
+  "THEWILDFIRE-HERO_EXPANSION.title": "Hero Expansion",
+  "THEWILDFIRE-RESHUFFLED_SPIRE.title": "Reshuffled Spire",
+  "THEWILDFIRE-RESHUFFLED_SPIRE.description": "This card is designed for use with the [gold]Reshuffled Spire[/gold] mod."
 }

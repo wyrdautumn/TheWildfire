@@ -34,6 +34,7 @@ public class FireSnakeDance() : TheWildfireCard(0,
         await CommonActions.Draw(this, choiceContext);
         if (CombatState != null)
             await Afterburn.CreateAfterburn(DynamicVars["Afterburn"].IntValue, Owner, CombatState);
+        await CardPileCmd.Shuffle(choiceContext, Owner);
     }
 
     protected override void OnUpgrade()

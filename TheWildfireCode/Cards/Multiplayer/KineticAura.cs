@@ -64,7 +64,7 @@ public class KineticAura() : TheWildfireCard(0,
         if (exert >= DynamicVars["Exert"].IntValue)
             fullExert = true;
         await FirepowerController.Exert(choiceContext, exert, Owner, fullExert, play);
-        if (exert == 0)
+        if (exert == 0 || !play.IsLastInSeries)
             return;
         if (!_responses.Any())
         {

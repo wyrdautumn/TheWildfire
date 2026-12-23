@@ -32,5 +32,7 @@
   "THEWILDFIRE_OVERHEAT_COUNTER.description": "ターン終了時、[blue]{overheat}[/blue]ダメージを受ける。",
   "THEWILDFIRE_OVERHEAT_COUNTER.title": "ファイアパワー：ダメージ",
   "THEWILDFIRE-HERO_EXPANSION.description": "このカードは[gold]Hero Expansion[/gold] modとの併用を想定して設計されている。",
-  "THEWILDFIRE-HERO_EXPANSION.title": "Hero Expansion"
+  "THEWILDFIRE-HERO_EXPANSION.title": "Hero Expansion",
+  "THEWILDFIRE-RESHUFFLED_SPIRE.description": "このカードは[gold]Reshuffled Spire[/gold] modとの併用を想定して設計されている。",
+  "THEWILDFIRE-RESHUFFLED_SPIRE.title": "Reshuffled Spire"
 }

@@ -48,6 +48,11 @@ public class RelentlessFlowPower : TheWildfirePower
         InvokeDisplayAmountChanged();
     }
 
+    public void UpdateDisplay()
+    {
+        InvokeDisplayAmountChanged();
+    }
+
     public override Task AfterSideTurnEndLate(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         InvokeDisplayAmountChanged();

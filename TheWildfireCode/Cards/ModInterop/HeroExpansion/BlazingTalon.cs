@@ -22,7 +22,7 @@ public class BlazingTalon() : TheWildfireHeroExpansionCard(2,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
+        await CreatureCmd.TriggerAnim(this.Owner.Creature, "PowerUp", this.Owner.Character.PowerUpAnimDelay);
         if (IsUpgraded)
         {
             await CommonActions.ApplySelf<BlazingTalonUpgradePower>(choiceContext, this);

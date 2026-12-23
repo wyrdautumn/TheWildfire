@@ -49,7 +49,7 @@ public class CrowsMomentum() : TheWildfireCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CreatureCmd.TriggerAnim(this.Owner.Creature, "Cast", this.Owner.Character.CastAnimDelay);
+        await CreatureCmd.TriggerAnim(this.Owner.Creature, "PowerUp", this.Owner.Character.PowerUpAnimDelay);
         int exert = ResolveExert();
         if (IsUpgraded)
             await CommonActions.ApplySelf<CrowsMomentumUpgradePower>(choiceContext, this);
