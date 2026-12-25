@@ -16,7 +16,7 @@ public class FireSnakeDance() : TheWildfireCard(0,
     CardType.Skill, CardRarity.Uncommon,
     TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new AfterburnVar(4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3), new AfterburnVar(4)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [GenerateAfterburnTooltip(),HoverTipFactory.ForEnergy(this), HoverTipFactory.FromKeyword(CardKeyword.Exhaust)];
     
