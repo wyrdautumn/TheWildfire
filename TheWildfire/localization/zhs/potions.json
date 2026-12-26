@@ -1,0 +1,8 @@
+{
+  "THEWILDFIRE-BURNING_ELIXIR.description": "获得[blue]{Ignite}[/blue]点[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]。",
+  "THEWILDFIRE-BURNING_ELIXIR.title": "燃焰灵药",
+  "THEWILDFIRE-FLOW_POTION.description": "随机触发一种你本回合尚未触发的[gold]连招[/gold]。",
+  "THEWILDFIRE-FLOW_POTION.title": "连招药水",
+  "THEWILDFIRE-SOOTHING_TONIC.description": "获得[blue]{Block}[/blue]点[gold]格挡[/gold]和[blue]{ConstitutionPower}[/blue]点[gold]体魄[/gold]。",
+  "THEWILDFIRE-SOOTHING_TONIC.title": "龙心酊剂"
+}

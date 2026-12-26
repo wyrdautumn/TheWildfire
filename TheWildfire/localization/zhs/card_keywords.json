@@ -1,0 +1,8 @@
+{
+  "THEWILDFIRE-ATTACKFLOW.description": "若你本回合打出的上一张牌是攻击牌，获得{energyPrefix:energyIcons(1)}并抽1张牌。每回合只能触发一次攻击连招。",
+  "THEWILDFIRE-ATTACKFLOW.title": "攻击连招",
+  "THEWILDFIRE-SKILLFLOW.description": "若你本回合打出的上一张牌是技能牌，获得{energyPrefix:energyIcons(1)}并抽1张牌。每回合只能触发一次技能连招。",
+  "THEWILDFIRE-SKILLFLOW.title": "技能连招",
+  "THEWILDFIRE-POWERFLOW.description": "若你本回合打出的上一张牌是能力牌，获得{energyPrefix:energyIcons(1)}并抽1张牌。每回合只能触发一次能力连招。",
+  "THEWILDFIRE-POWERFLOW.title": "能力连招"
+}

@@ -1,0 +1,17 @@
+{
+  "THEWILDFIRE-THE_WILDFIRE.aromaPrinciple": "[sine][color=803bb2]火听我的。我谁的也不听。[/color][/sine]",
+  "THEWILDFIRE-THE_WILDFIRE.banter.alive.endTurnPing": "要烧的东西多了去了，别光耗时间啊！",
+  "THEWILDFIRE-THE_WILDFIRE.banter.dead.endTurnPing": "……",
+  "THEWILDFIRE-THE_WILDFIRE.cardsModifierDescription": "奖励和商店中将出现野火的卡牌。",
+  "THEWILDFIRE-THE_WILDFIRE.cardsModifierTitle": "野火的卡牌",
+  "THEWILDFIRE-THE_WILDFIRE.description": "她是不羁之火的女儿。\n驾驭烈焰，或被它吞噬。",
+  "THEWILDFIRE-THE_WILDFIRE.eventDeathPrevention": "想要我的命？[jitter]这点本事[/jitter]可不够。",
+  "THEWILDFIRE-THE_WILDFIRE.goldMonologue": "[sine]这下，寺里能把我烧掉的经堂修好了……[/sine]",
+  "THEWILDFIRE-THE_WILDFIRE.possessiveAdjective": "她的",
+  "THEWILDFIRE-THE_WILDFIRE.pronounObject": "她",
+  "THEWILDFIRE-THE_WILDFIRE.pronounPossessive": "她的",
+  "THEWILDFIRE-THE_WILDFIRE.pronounSubject": "她",
+  "THEWILDFIRE-THE_WILDFIRE.title": "野火",
+  "THEWILDFIRE-THE_WILDFIRE.titleObject": "野火",
+  "THEWILDFIRE-THE_WILDFIRE.shortTitle": "野火"
+}
