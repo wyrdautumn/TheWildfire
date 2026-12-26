@@ -1,0 +1,5 @@
+{
+  "THEWILDFIRE-BLAZING_ENCHANTMENT.description": "注入至多[blue]{Amount}[/blue]点[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]，额外造成[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img][img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]点伤害。",
+  "THEWILDFIRE-BLAZING_ENCHANTMENT.extraCardText": "额外造成[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img][img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]点伤害。",
+  "THEWILDFIRE-BLAZING_ENCHANTMENT.title": "炽焰"
+}
