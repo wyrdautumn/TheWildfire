@@ -52,5 +52,6 @@ public class SwelteringStrike() : TheWildfireCard(8,
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(8);
+        DynamicVars.Strength.UpgradeValueBy(1);
     }
 }

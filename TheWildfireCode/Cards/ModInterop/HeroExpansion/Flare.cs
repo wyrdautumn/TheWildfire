@@ -34,7 +34,7 @@ public class Flare() : TheWildfireHeroExpansionCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Ignite"].UpgradeValueBy(2);
+        DynamicVars["Ignite"].UpgradeValueBy(1);
         DynamicVars["Blazing"].UpgradeValueBy(2);
     }
 }

@@ -9,76 +9,42 @@ namespace TheWildfire.TheWildfireCode.Interop;
 
 public class WildfireCookieCursorPatch
 {
-    private const string CookieCursorModId = "CookieCursor";
-    private const string CookieFile = "icon.png";
-    private const string StampFile = "icon.thewildfire";
-    private static bool _done;
+    // I originally copied this patch from Seth's Alchemist codebase, though I suspect that version was in some significant part vibecoded.
+    // I couldn't help feeling a little hypocritical about that, and it really bothered me how... unnecessarily convoluted and hard to follow the code was.
+    // So I've refactored it by hand and if nothing else I think it's easier to follow.
 
     [HarmonyPatch(typeof(NMainMenu), "_Ready")]
     public static class ExportCookie
     {
         public static void Prefix()
         {
-            if (_done) return;
-            _done = true;
-            try
+            Mod? cursor = ModManager.GetLoadedMods().FirstOrDefault(m => m.manifest?.id == "CookieCursor");
+            if (cursor == null)
+                return;
+            string folder = cursor.path + "/Cursors/thewildfire";
+            string file = $"{folder}/icon.png";
+            string stamp = $"{folder}/icon.thewildfire";
+            string cookie = "yummy_cookie_wildfire.png".BigRelicImagePath();
+            Image? png = ResourceLoader.Load<Texture2D>(cookie)?.GetImage();
+            if (png == null)
+                return;
+            if (png.IsCompressed())
+                png.Decompress();
+            byte[] saveFile = png.SavePngToBuffer();
+            string hash = Convert.ToHexString(SHA256.HashData(saveFile));
+            if (File.Exists(file))
             {
-                Export();
+                string? check = File.Exists(stamp) ? File.ReadAllText(stamp).Trim() : null;
+                if (check == null)
+                    return;
+                if (check == hash)
+                    return;
+                if (Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(file))) != check)
+                    return;
             }
-            catch (System.Exception e)
-            {
-                MainFile.Logger.Warn($"Wildfire CookieCursor cookie export failed: {e.Message}");
-            }
+            Directory.CreateDirectory(folder);
+            File.WriteAllBytes(file, saveFile);
+            File.WriteAllText(stamp, hash);
         }
-    }
-
-    // The stamp holds the hash of the icon this mod last wrote: a matching icon is ours and is
-    // replaced when the art changes, any other icon was put there by hand and is left alone
-    private static void Export()
-    {
-        var mod = ModManager.GetLoadedMods().FirstOrDefault(m => m.manifest?.id == CookieCursorModId);
-        if (mod == null) return;
-        var root = Directory.Exists(mod.path) ? mod.path : Path.GetDirectoryName(mod.path);
-        if (root == null) return;
-        var dir = $"{root}/Cursors/thewildfire";
-        var file = $"{dir}/{CookieFile}";
-        var stamp = $"{dir}/{StampFile}";
-        var art = "yummy_cookie_wildfire.png".BigRelicImagePath();
-        var image = ComposeImage(art) ?? ResourceLoader.Load<Texture2D>(art)?.GetImage();
-        if (image == null) return;
-        if (image.IsCompressed()) image.Decompress();
-        var png = image.SavePngToBuffer();
-        var hash = System.Convert.ToHexString(SHA256.HashData(png));
-        if (File.Exists(file))
-        {
-            var written = File.Exists(stamp) ? File.ReadAllText(stamp).Trim() : null;
-            if (written == null) return;
-            if (written == hash) return;
-            if (System.Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(file))) != written) return;
-        }
-        Directory.CreateDirectory(dir);
-        File.WriteAllBytes(file, png);
-        File.WriteAllText(stamp, hash);
-        MainFile.Logger.Info($"Wrote the Wildfire cookie for CookieCursor to {file}");
-    }
-    
-    public static Image? ComposeImage(string art)
-    {
-        if (!art.StartsWith(MainFile.ResPath) || !art.EndsWith(".png")) return null;
-        var outlinePath = art[..^4] + "_outline" + ".png";
-        if (!ResourceLoader.Exists(outlinePath)) return null;
-        var artImage = ResourceLoader.Load<Texture2D>(art, null, ResourceLoader.CacheMode.Reuse)?.GetImage();
-        var outlineImage = ResourceLoader.Load<Texture2D>(outlinePath, null, ResourceLoader.CacheMode.Reuse)?.GetImage();
-        if (artImage == null || outlineImage == null) return null;
-        if (artImage.IsCompressed()) artImage.Decompress();
-        if (outlineImage.IsCompressed()) outlineImage.Decompress();
-        artImage.Convert(Image.Format.Rgba8);
-        outlineImage.Convert(Image.Format.Rgba8);
-        var band = Image.CreateEmpty(outlineImage.GetWidth(), outlineImage.GetHeight(), false, Image.Format.Rgba8);
-        for (var y = 0; y < band.GetHeight(); y++)
-        for (var x = 0; x < band.GetWidth(); x++)
-            band.SetPixel(x, y, new Color(0, 0, 0, outlineImage.GetPixel(x, y).A * 0.5f));
-        band.BlendRect(artImage, new Rect2I(0, 0, artImage.GetWidth(), artImage.GetHeight()), Vector2I.Zero);
-        return band;
     }
 }

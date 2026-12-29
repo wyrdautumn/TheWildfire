@@ -72,7 +72,7 @@
   "THEWILDFIRE-FIERY_SERPENT.title": "炎の蛇",
   "THEWILDFIRE-FIERY_VORTEX.description": "{Damage:diff()}ダメージを与える。\nすべてのプレイヤーは[gold]猛火[/gold]{RagingFirePower:diff()}を得る。",
   "THEWILDFIRE-FIERY_VORTEX.title": "炎の渦",
-  "THEWILDFIRE-FINAL_GATE.description": "[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]{Ignite:diff()}を得る。\n[gold]焦熱[/gold]。\nこのカードを手札に戻す。",
+  "THEWILDFIRE-FINAL_GATE.description": "すべての敵はHPを{Damage:diff()}失う。\n[gold]焦熱[/gold]。\nこのカードを手札に戻す。",
   "THEWILDFIRE-FINAL_GATE.title": "最後の門",
   "THEWILDFIRE-FIREBOLT.description": "{Damage:diff()}ダメージを与える。\nこの戦闘中、すべてのファイアボルトのダメージを{Increase:diff()}増加させる。",
   "THEWILDFIRE-FIREBOLT.title": "ファイアボルト",

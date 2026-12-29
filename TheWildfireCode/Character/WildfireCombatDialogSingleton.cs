@@ -3,6 +3,7 @@ using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -267,7 +268,7 @@ public class WildfireCombatDialogSingleton() : CustomSingletonModel(HookType.Com
     public static class SculptorDialogPatch
     {
         [HarmonyPostfix]
-        private static async void AddSculptorDialog(Task __result, CalcifiedCultist __instance)
+        private static async void AddSculptorDialog(Task __result, DevotedSculptor __instance)
         {
             await __result;
             Player? wildfire = __instance.CombatState.Players.FirstOrDefault(p => p.Character is Character.TheWildfire);
@@ -313,7 +314,7 @@ public class WildfireCombatDialogSingleton() : CustomSingletonModel(HookType.Com
     public static class HopperDialogPatch
     {
         [HarmonyPostfix]
-        private static async void AddHopperDialog(Task __result, CalcifiedCultist __instance)
+        private static async void AddHopperDialog(Task __result, ThievingHopper __instance)
         {
             await __result;
             Player? wildfire = __instance.CombatState.Players.FirstOrDefault(p => p.Character is Character.TheWildfire);

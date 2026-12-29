@@ -197,7 +197,7 @@
   "THEWILDFIRE-KINETIC_STRIKE.title": "Kinetic Strike",
   "THEWILDFIRE-KINETIC_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "THEWILDFIRE-KINETIC_DEFEND.title": "Kinetic Defend",
-  "THEWILDFIRE-FINAL_GATE.description": "Gain {Ignite:diff()} [img]res://TheWildfire/images/charui/firepower_text_icon.png[/img].\n[gold]Scorch[/gold].\nReturn this card to your [gold]Hand[/gold].",
+  "THEWILDFIRE-FINAL_GATE.description": "ALL enemies lose {Damage:diff()} HP.\n[gold]Scorch[/gold].\nReturn this card to your [gold]Hand[/gold].",
   "THEWILDFIRE-FINAL_GATE.title": "Final Gate",
   "THEWILDFIRE-STEADFAST_DISCIPLINE.description": "Add [gold]Solar Power[/gold] into your [gold]Hand[/gold].",
   "THEWILDFIRE-STEADFAST_DISCIPLINE.title": "Steadfast Discipline",

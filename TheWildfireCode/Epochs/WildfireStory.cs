@@ -4,7 +4,8 @@ namespace TheWildfire.TheWildfireCode.Epochs;
 
 public class WildfireStory : StoryModel
 {
-    protected override string Id => "WILDFIRE";
+    public const string PublicId = "WILDFIRE";
+    protected override string Id => PublicId;
     
     public override EpochModel[] Epochs =>
     [

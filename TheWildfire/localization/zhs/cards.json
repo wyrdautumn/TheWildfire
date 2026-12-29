@@ -197,7 +197,7 @@
   "THEWILDFIRE-KINETIC_STRIKE.title": "动能打击",
   "THEWILDFIRE-KINETIC_DEFEND.description": "获得{Block:diff()}点[gold]格挡[/gold]。",
   "THEWILDFIRE-KINETIC_DEFEND.title": "动能防御",
-  "THEWILDFIRE-FINAL_GATE.description": "获得{Ignite:diff()}点[img]res://TheWildfire/images/charui/firepower_text_icon.png[/img]。\n[gold]燎原[/gold]。\n将这张牌放回你的[gold]手牌[/gold]。",
+  "THEWILDFIRE-FINAL_GATE.description": "对所有敌人造成{Damage:diff()}点伤害。\n[gold]燎原[/gold]。\n将这张牌放回你的[gold]手牌[/gold]。",
   "THEWILDFIRE-FINAL_GATE.title": "最终考验",
   "THEWILDFIRE-STEADFAST_DISCIPLINE.description": "将一张[gold]烈阳之力[/gold]放入你的[gold]手牌[/gold]。",
   "THEWILDFIRE-STEADFAST_DISCIPLINE.title": "持之以恒",

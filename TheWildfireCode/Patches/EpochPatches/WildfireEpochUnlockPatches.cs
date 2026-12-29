@@ -13,38 +13,24 @@ namespace TheWildfire.TheWildfireCode.Patches.EpochPatches;
 [HarmonyPatch]
 public class WildfireEpochUnlockPatches
 { 
-    private static readonly MethodInfo? TryObtainMidRun = AccessTools.Method(
-        typeof(ProgressSaveManager), "TryObtainEpochMidRun", null, null);
-
-    private static readonly MethodInfo? TryObtainPostRun = AccessTools.Method(
-        typeof(ProgressSaveManager), "TryObtainEpochPostRun", null, null);
-
+    // A lot of tedious cleanup on this one, but the fundamentals made sense at least.
+    
     [HarmonyPatch(typeof(ProgressSaveManager), "ObtainCharUnlockEpoch")]
     [HarmonyPostfix]
     public static void WildfireUnlockEpochPostfix(ProgressSaveManager __instance, Player localPlayer, int act)
     {
         if (!(localPlayer.Character is Character.TheWildfire))
             return;
-
-        try
+        EpochModel? epoch = act switch
         {
-            EpochModel? epoch = act switch
-            {
-                0 => EpochModel.Get(EpochModel.GetId<Wildfire3Epoch>()),
-                1 => EpochModel.Get(EpochModel.GetId<Wildfire4Epoch>()),
-                2 => EpochModel.Get(EpochModel.GetId<Wildfire6Epoch>()),
-                _ => null
-            };
-
-            if (epoch != null)
-            {
-                TryObtainMidRun?.Invoke(__instance, new object[2] { epoch, localPlayer });
-                MainFile.Logger.Info($"Wildfire epoch obtained for completing Act {act + 1}");
-            }
-        }
-        catch (Exception ex)
+            0 => EpochModel.Get(EpochModel.GetId<Wildfire3Epoch>()),
+            1 => EpochModel.Get(EpochModel.GetId<Wildfire4Epoch>()),
+            2 => EpochModel.Get(EpochModel.GetId<Wildfire6Epoch>()),
+            _ => null
+        };
+        if (epoch != null)
         {
-            MainFile.Logger.Info($"Wildfire act epoch check: {ex.Message}");
+            __instance.TryObtainEpochMidRun(epoch, localPlayer);
         }
     }
 
@@ -54,35 +40,23 @@ public class WildfireEpochUnlockPatches
     {
         if (!(localPlayer.Character is Character.TheWildfire))
             return;
-
-        try
+        EpochModel epoch = EpochModel.Get(EpochModel.GetId<Wildfire5Epoch>());
+        HashSet<ModelId> eliteEncounterIds = ProgressSaveManager.GetEliteEncounters();
+        int eliteWins = 0;
+        foreach (EncounterStats stats in SaveManager.Instance.Progress.EncounterStats.Values.Where(s => eliteEncounterIds.Contains(s.Id)))
         {
-            EpochModel epoch = EpochModel.Get(EpochModel.GetId<Wildfire5Epoch>());
-            HashSet<ModelId> eliteEncounterIds = GetEliteEncounterIds();
-            ProgressState? progress = SaveManager.Instance?.Progress;
-            if (progress == null) return;
-            int eliteWins = 0;
-
-            foreach (EncounterStats stats in progress.EncounterStats.Values.Where(s => eliteEncounterIds.Contains(s.Id)))
+            foreach (FightStats fightStat in stats.FightStats)
             {
-                foreach (FightStats fightStat in stats.FightStats)
+                if (fightStat.Character == localPlayer.Character.Id)
                 {
-                    if (fightStat.Character == localPlayer.Character.Id)
-                    {
-                        eliteWins += fightStat.Wins;
-                        break;
-                    }
+                    eliteWins += fightStat.Wins;
+                    break;
                 }
             }
-
-            if (eliteWins >= 15)
-            {
-                TryObtainMidRun?.Invoke(__instance, new object[2] { epoch, localPlayer });
-            }
         }
-        catch (Exception ex)
+        if (eliteWins >= 15)
         {
-            MainFile.Logger.Info($"Wildfire elite epoch check: {ex.Message}");
+            __instance.TryObtainEpochMidRun(epoch, localPlayer);
         }
     }
 
@@ -92,38 +66,25 @@ public class WildfireEpochUnlockPatches
     {
         if (!(localPlayer.Character is Character.TheWildfire))
             return;
-
-        try
+        EpochModel epoch = EpochModel.Get(EpochModel.GetId<Wildfire1Epoch>());
+        HashSet<ModelId> bossEncounters = ModelDb.Acts
+            .SelectMany((ActModel a) => a.AllBossEncounters.Select((EncounterModel e) => ((AbstractModel)e).Id))
+            .ToHashSet();
+        int bossWins = 0;
+        foreach (EncounterStats stats in SaveManager.Instance.Progress.EncounterStats.Values.Where(s => bossEncounters.Contains(s.Id)))
         {
-            EpochModel epoch = EpochModel.Get(EpochModel.GetId<Wildfire1Epoch>());
-            HashSet<ModelId> bossEncounters = ModelDb.Acts
-                .SelectMany((ActModel a) => a.AllBossEncounters.Select((EncounterModel e) => ((AbstractModel)e).Id))
-                .ToHashSet();
-
-            ProgressState? progress = SaveManager.Instance?.Progress;
-            if (progress == null) return;
-            int bossWins = 0;
-
-            foreach (EncounterStats stats in progress.EncounterStats.Values.Where(s => bossEncounters.Contains(s.Id)))
+            foreach (FightStats fightStat in stats.FightStats)
             {
-                foreach (FightStats fightStat in stats.FightStats)
+                if (fightStat.Character == localPlayer.Character.Id)
                 {
-                    if (fightStat.Character == localPlayer.Character.Id)
-                    {
-                        bossWins += fightStat.Wins;
-                        break;
-                    }
+                    bossWins += fightStat.Wins;
+                    break;
                 }
             }
-
-            if (bossWins >= 15)
-            {
-                TryObtainMidRun?.Invoke(__instance, new object[2] { epoch, localPlayer });
-            }
         }
-        catch (Exception ex)
+        if (bossWins >= 15)
         {
-            MainFile.Logger.Info($"Wildfire boss epoch check: {ex.Message}");
+            __instance.TryObtainEpochMidRun(epoch, localPlayer);
         }
     }
 
@@ -132,21 +93,12 @@ public class WildfireEpochUnlockPatches
     public static void WildfireAscensionEpochPostfix(ProgressSaveManager __instance,
         SerializablePlayer serializablePlayer, SerializableRun serializableRun)
     {
-        if (serializableRun.Ascension != 1)
+        if (serializableRun.Ascension != 1 || serializablePlayer.CharacterId == null)
             return;
-
-        try
+        if (serializablePlayer.CharacterId == ModelDb.GetId<Character.TheWildfire>())
         {
-            CharacterModel charModel = ModelDb.GetById<CharacterModel>(serializablePlayer.CharacterId);
-            if (charModel is Character.TheWildfire)
-            {
-                EpochModel epoch = EpochModel.Get(EpochModel.GetId<Wildfire7Epoch>());
-                TryObtainPostRun?.Invoke(__instance, new object[3] { epoch, serializablePlayer, serializableRun });
-            }
-        }
-        catch (Exception ex)
-        {
-            MainFile.Logger.Info($"Wildfire ascension epoch check: {ex.Message}");
+            EpochModel epoch = EpochModel.Get(EpochModel.GetId<Wildfire7Epoch>());
+            __instance.TryObtainEpochPostRun(epoch, serializablePlayer, serializableRun);
         }
     }
 
@@ -158,73 +110,32 @@ public class WildfireEpochUnlockPatches
         {
             return;
         }
-        
-        try
-        {
-            EpochModel epoch = EpochModel.Get(EpochModel.GetId<Wildfire2Epoch>());
-            TryObtainPostRun?.Invoke(__instance, new object[3] { epoch, serializablePlayer, serializableRun });
-        }
-        catch (Exception ex)
-        {
-            MainFile.Logger.Info($"Sorceress first run epoch check: {ex.Message}");
-        }
+        EpochModel epoch = EpochModel.Get(EpochModel.GetId<Wildfire2Epoch>());
+        __instance.TryObtainEpochPostRun(epoch, serializablePlayer, serializableRun);
     }
 
     [HarmonyPatch(typeof(SaveManager), "GetCardUnlockEpochIds")]
     [HarmonyPostfix]
     public static void WildfireCardEpochIdsPostfix(ref string[] __result)
     {
-        try
+        List<string> list = new List<string>(__result)
         {
-            List<string> list = new List<string>(__result)
-            {
-                EpochModel.GetId<Wildfire3Epoch>(),
-                EpochModel.GetId<Wildfire5Epoch>(),
-                EpochModel.GetId<Wildfire7Epoch>(),
-            };
-            __result = list.ToArray();
-        }
-        catch (Exception ex)
-        {
-            MainFile.Logger.Info($"Card epoch IDs patch: {ex.Message}");
-        }
+            EpochModel.GetId<Wildfire3Epoch>(),
+            EpochModel.GetId<Wildfire5Epoch>(),
+            EpochModel.GetId<Wildfire7Epoch>(),
+        };
+        __result = list.ToArray();
     }
 
     [HarmonyPatch(typeof(SaveManager), "GetRelicUnlockEpochIds")]
     [HarmonyPostfix]
     public static void WildfireRelicEpochIdsPostfix(ref string[] __result)
     {
-        try
+        List<string> list = new List<string>(__result)
         {
-            List<string> list = new List<string>(__result)
-            {
-                EpochModel.GetId<Wildfire1Epoch>(),
+            EpochModel.GetId<Wildfire1Epoch>(),
                 EpochModel.GetId<Wildfire1Epoch>()
-            };
-            __result = list.ToArray();
-        }
-        catch (Exception ex)
-        {
-            MainFile.Logger.Info($"Relic epoch IDs patch: {ex.Message}");
-        }
-    }
-
-    private static HashSet<ModelId> GetEliteEncounterIds()
-    {
-        try
-        {
-            MethodInfo method = AccessTools.Method(typeof(ProgressSaveManager), "GetEliteEncounters", (Type[])null, (Type[])null);
-            if (method != null)
-            {
-                return (HashSet<ModelId>)method.Invoke(null, null);
-            }
-        }
-        catch
-        {
-        }
-
-        return ModelDb.Acts
-            .SelectMany((ActModel a) => a.AllEliteEncounters.Select((EncounterModel e) => ((AbstractModel)e).Id))
-            .ToHashSet();
+        };
+        __result = list.ToArray();
     }
 }

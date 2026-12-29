@@ -6,26 +6,23 @@ namespace TheWildfire.TheWildfireCode.Patches.EpochPatches;
 [HarmonyPatch]
 public class WildfireEpochPortraitPatch
 {
-    private const string WildfirePrefix = "THEWILDFIRE-";
-    private const string EpochImageDir = "res://TheWildfire/images/epochs/";
-
     [HarmonyPatch(typeof(EpochModel), nameof(EpochModel.ResolvedPortraitPath), MethodType.Getter)]
     [HarmonyPostfix]
     public static void PlaceholderPortraitPathPostfix(EpochModel __instance, ref string __result)
     {
-        if (__instance.Id.StartsWith(WildfirePrefix))
+        if (__instance.Id.StartsWith("THEWILDFIRE-"))
         {
-            __result = EpochImageDir + __instance.Id.ToLowerInvariant() + ".png";
+            __result = "res://TheWildfire/images/epochs/" + __instance.Id.ToLowerInvariant() + ".png";
         }
     }
 
     [HarmonyPatch(typeof(EpochModel), "PackedPortraitPath", MethodType.Getter)]
     [HarmonyPostfix]
-    public static void SorceressPortraitPathPostfix(EpochModel __instance, ref string __result)
+    public static void WildfirePortraitPathPostfix(EpochModel __instance, ref string __result)
     {
-        if (__instance.Id.StartsWith(WildfirePrefix))
+        if (__instance.Id.StartsWith("THEWILDFIRE-"))
         {
-            __result = EpochImageDir + __instance.Id.ToLowerInvariant() + "_small.png";
+            __result = "res://TheWildfire/images/epochs/" + __instance.Id.ToLowerInvariant() + "_small.png";
         }
     }
 }

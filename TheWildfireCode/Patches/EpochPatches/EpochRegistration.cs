@@ -6,6 +6,9 @@ namespace TheWildfire.TheWildfireCode.Patches.EpochPatches;
 
 public class EpochRegistration
 {
+    // Honestly the main thing that simplifies this is just using the publicizer instead of a tangled web of reflection.
+    // Also, after taking a closer look at the basegame code, yeah I guess this Activator.CreateInstance stuff might make sense after all.
+    
         internal static readonly Type[] WildfireEpochTypes =
     [
         typeof(Wildfire1Epoch),
@@ -25,80 +28,34 @@ public class EpochRegistration
 
     private static void RegisterEpochModels()
     {
-        try
+        foreach (var type in WildfireEpochTypes)
         {
-            var epochType = typeof(EpochModel);
-            var epochDictField = epochType.GetField("_epochTypeDictionary", BindingFlags.Static | BindingFlags.NonPublic);
-            var typeToIdField = epochType.GetField("_typeToIdDictionary", BindingFlags.Static | BindingFlags.NonPublic);
-            var allIdsField = epochType.GetField("_allEpochIds", BindingFlags.Static | BindingFlags.NonPublic);
-            var allEpochsField = epochType.GetField("_allEpochs", BindingFlags.Static | BindingFlags.NonPublic);
+            EpochModel? epoch = (EpochModel?)Activator.CreateInstance(type);
+            if (epoch == null)
+                continue;
+            string id = epoch.Id;
 
-            if (epochDictField == null || typeToIdField == null)
+            if (EpochModel._epochTypeDictionary.ContainsKey(id))
             {
-                MainFile.Logger.Error("Could not find EpochModel static dictionaries via reflection!");
-                return;
+                continue;
             }
 
-            var epochDict = (Dictionary<string, Type>)epochDictField.GetValue(null)!;
-            var typeToId = (Dictionary<Type, string>)typeToIdField.GetValue(null)!;
-            var allEpochs = (List<Type>)allEpochsField!.GetValue(null);
-
-            foreach (var type in WildfireEpochTypes)
-            {
-                var epoch = (EpochModel)Activator.CreateInstance(type)!;
-                string id = epoch.Id;
-
-                if (epochDict.ContainsKey(id))
-                {
-                    MainFile.Logger.Info($"Epoch {id} already registered, skipping.");
-                    continue;
-                }
-
-                epochDict[id] = type;
-                typeToId[type] = id;
-                allEpochs!.Add(type);
-                MainFile.Logger.Info($"Registered epoch: {id}");
-            }
-
-            allIdsField?.SetValue(null, null);
-            MainFile.Logger.Info($"Registered {WildfireEpochTypes.Length} Wildfire epochs successfully.");
+            EpochModel._epochTypeDictionary[id] = type;
+            EpochModel._typeToIdDictionary[type] = id;
+            EpochModel._allEpochs.Add(type);
         }
-        catch (Exception ex)
-        {
-            MainFile.Logger.Error($"Failed to register Wildfire epochs: {ex}");
-        }
+        EpochModel._allEpochIds = null;
+        MainFile.Logger.Info("Wildfire Epochs registered");
     }
 
     private static void RegisterStoryModel()
     {
-        try
+        string storyId = WildfireStory.PublicId;
+        if (StoryModel._storyTypeDictionary.ContainsKey(storyId))
         {
-            var storyType = typeof(StoryModel);
-            var storyDictField = storyType.GetField("_storyTypeDictionary", BindingFlags.Static | BindingFlags.NonPublic);
-
-            if (storyDictField == null)
-            {
-                MainFile.Logger.Error("Could not find StoryModel._storyTypeDictionary via reflection!");
-                return;
-            }
-
-            var storyDict = (Dictionary<string, Type>)storyDictField.GetValue(null)!;
-            var story = new WildfireStory();
-            var idProp = storyType.GetProperty("Id", BindingFlags.Instance | BindingFlags.NonPublic)!;
-            string storyId = (string)idProp.GetValue(story)!;
-
-            if (storyDict.ContainsKey(storyId))
-            {
-                MainFile.Logger.Info($"Story {storyId} already registered, skipping.");
-                return;
-            }
-
-            storyDict[storyId] = typeof(WildfireStory);
-            MainFile.Logger.Info($"Registered Wildfire story: {storyId}");
+            return;
         }
-        catch (Exception ex)
-        {
-            MainFile.Logger.Error($"Failed to register Wildfire story: {ex}");
-        }
+        StoryModel._storyTypeDictionary[storyId] = typeof(WildfireStory);
+        MainFile.Logger.Info("Wildfire Story registered");
     }
 }
