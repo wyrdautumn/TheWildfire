@@ -12,11 +12,11 @@ using TheWildfire.TheWildfireCode.Powers;
 
 namespace TheWildfire.TheWildfireCode.Cards.ModInterop.SpireReshuffled;
 
-public class TyrantsWrath() : TheWildfireSpireReshuffledCard(2,
+public class TyrantsWrath() : TheWildfireSpireReshuffledCard(3,
     CardType.Skill, CardRarity.Rare,
     TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new ExertVar(6),
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new ExertVar(8),
         new CalculationBaseVar(0),
         new CalculationExtraVar(1),
         new CalculatedVar("Debuff").WithMultiplier(Calc)];
@@ -56,6 +56,6 @@ public class TyrantsWrath() : TheWildfireSpireReshuffledCard(2,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Exert"].UpgradeValueBy(3);
+        EnergyCost.UpgradeBy(-1);
     }
 }

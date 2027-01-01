@@ -53,7 +53,7 @@ public class MoltenWire() : TheWildfireCard(1,
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await CommonActions.CardAttack(this, play,vfx:"vfx/vfx_attack_slash").Execute(choiceContext);
+        await CommonActions.CardAttack(this, play,vfx:"vfx/vfx_chain").Execute(choiceContext);
         if (play.Target != null)
             await CommonActions.Apply<MoltenWirePower>(choiceContext, play.Target, this);
         int intValue = DynamicVars["Increase"].IntValue;
